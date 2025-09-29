@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triângulos | Enciclopédia Matemática</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ff9f1c;
+            --danger: #e63946;
+            --radius: 10px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.5;
+            color: var(--dark);
+            background-color: #f5f7ff;
+            overflow-x: hidden;
+        }
+
+        /* Header Compacto */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,0 100,0 50,50"/><polygon fill="rgba(255,255,255,0.05)" points="0,100 100,100 50,50"/></svg>');
+            background-size: 20% 20%;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation Compacta */
+        nav {
+            background-color: white;
+            padding: 0.8rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Main Content Compacto */
+        main {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .intro h2 {
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+
+        .intro p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Layout Principal Compacto */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .classification-section {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .section-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .card-header h3 {
+            font-size: 1.2rem;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+        }
+
+        /* Triângulos Compactos */
+        .triangle-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+        }
+
+        .triangle-type {
+            text-align: center;
+        }
+
+        .triangle-svg {
+            width: 70px;
+            height: 60px;
+            margin: 0 auto 0.3rem;
+        }
+
+        .triangle-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .triangle-desc {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        /* Fórmulas Compactas */
+        .formulas-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .formula {
+            background-color: #f0f7ff;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .formula p {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .formula-desc {
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* Calculadora Compacta */
+        .calculator {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .calculator h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .calc-form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+        }
+
+        .calc-btn {
+            grid-column: 1 / -1;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calc-btn:hover {
+            background: var(--secondary);
+        }
+
+        .calc-result {
+            grid-column: 1 / -1;
+            background: #f0f7ff;
+            padding: 0.8rem;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 0.8rem;
+            display: none;
+        }
+
+        .calc-result.show {
+            display: block;
+        }
+
+        /* Footer Compacto */
+        footer {
+            background: linear-gradient(135deg, var(--secondary), #2a0a7a);
+            color: white;
+            padding: 2rem 1.5rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            position: relative;
+            padding-bottom: 0.3rem;
+        }
+
+        .footer-section h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .search-container {
+            display: flex;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .search-container input {
+            flex-grow: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 6px 0 0 6px;
+            font-size: 0.9rem;
+        }
+
+        .search-container button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 1rem;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+        }
+
+        .feedback-form .form-group {
+            margin-bottom: 0.8rem;
+        }
+
+        .feedback-form label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .feedback-form input,
+        .feedback-form textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .feedback-form textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        .submit-btn:hover {
+            background: #3ab0d6;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 1.5rem;
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+
+        /* Search Results */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 10;
+            display: none;
+        }
+
+        .search-results.show {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 0.8rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-result-item:hover {
+            background: #f5f7ff;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-title {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: var(--dark);
+        }
+
+        .search-result-desc {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .no-results {
+            padding: 0.8rem;
+            text-align: center;
+            color: var(--danger);
+            font-weight: 500;
+        }
+
+        /* Highlight de resultado da busca */
+        .search-highlight {
+            background-color: #fff9c4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .classification-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .formulas-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .calc-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 1rem;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .triangle-types {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1.2rem 1rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .tagline {
+                font-size: 0.9rem;
+            }
+
+            .intro {
+                padding: 1.2rem;
+            }
+
+            .section-card {
+                margin-bottom: 1.2rem;
+            }
+            
+            .triangle-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .calc-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Triângulos</h1>
+            <p class="tagline">Formas geométricas fundamentais com propriedades únicas</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Geometria</div>
+            <div class="nav-links">
+                <a href="#classificacao" class="active">Classificação</a>
+                <a href="#propriedades">Propriedades</a>
+                <a href="#formulas">Fórmulas</a>
+                <a href="#calculadora">Calculadora</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="intro">
+            <h2>O que é um Triângulo?</h2>
+            <p>Um triângulo é um polígono de três lados e três ângulos. É uma das formas geométricas mais estudadas, com aplicações em arquitetura, engenharia, arte e muito mais.</p>
+        </section>
+
+        <div class="main-grid">
+            <div class="classification-section">
+                <section id="classificacao" class="section-card">
+                    <div class="card-header">
+                        <h3>Classificação por Lados</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="triangle-types">
+                            <div class="triangle-type">
+                                <svg class="triangle-svg" viewBox="0 0 100 86.6">
+                                    <polygon points="50,0 100,86.6 0,86.6" fill="#4361ee" />
+                                </svg>
+                                <div class="triangle-name">Equilátero</div>
+                                <div class="triangle-desc">3 lados iguais</div>
+                            </div>
+                            <div class="triangle-type">
+                                <svg class="triangle-svg" viewBox="0 0 100 86.6">
+                                    <polygon points="30,0 100,86.6 0,86.6" fill="#4cc9f0" />
+                                </svg>
+                                <div class="triangle-name">Isósceles</div>
+                                <div class="triangle-desc">2 lados iguais</div>
+                            </div>
+                            <div class="triangle-type">
+                                <svg class="triangle-svg" viewBox="0 0 100 86.6">
+                                    <polygon points="20,0 90,86.6 0,86.6" fill="#3a0ca3" />
+                                </svg>
+                                <div class="triangle-name">Escaleno</div>
+                                <div class="triangle-desc">3 lados diferentes</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-card">
+                    <div class="card-header">
+                        <h3>Classificação por Ângulos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="triangle-types">
+                            <div class="triangle-type">
+                                <svg class="triangle-svg" viewBox="0 0 100 86.6">
+                                    <polygon points="50,0 100,86.6 0,86.6" fill="#ff9f1c" />
+                                </svg>
+                                <div class="triangle-name">Acutângulo</div>
+                                <div class="triangle-desc">Ângulos < 90°</div>
+                            </div>
+                            <div class="triangle-type">
+                                <svg class="triangle-svg" viewBox="0 0 100 86.6">
+                                    <polygon points="50,0 100,0 0,86.6" fill="#e63946" />
+                                </svg>
+                                <div class="triangle-name">Retângulo</div>
+                                <div class="triangle-desc">1 ângulo = 90°</div>
+                            </div>
+                            <div class="triangle-type">
+                                <svg class="triangle-svg" viewBox="0 0 100 86.6">
+                                    <polygon points="30,0 100,86.6 0,50" fill="#4bb543" />
+                                </svg>
+                                <div class="triangle-name">Obtusângulo</div>
+                                <div class="triangle-desc">1 ângulo > 90°</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section id="formulas" class="section-card">
+                <div class="card-header">
+                    <h3>Fórmulas Principais</h3>
+                </div>
+                <div class="card-body">
+                    <div class="formulas-container">
+                        <div class="formula">
+                            <p>P = a + b + c</p>
+                            <div class="formula-desc">Perímetro</div>
+                        </div>
+                        <div class="formula">
+                            <p>A = (b × h) / 2</p>
+                            <div class="formula-desc">Área</div>
+                        </div>
+                        <div class="formula">
+                            <p>a² + b² = c²</p>
+                            <div class="formula-desc">Teorema de Pitágoras</div>
+                        </div>
+                        <div class="formula">
+                            <p>A + B + C = 180°</p>
+                            <div class="formula-desc">Soma dos ângulos</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="propriedades" class="section-card">
+                <div class="card-header">
+                    <h3>Propriedades</h3>
+                </div>
+                <div class="card-body">
+                    <div class="formulas-container">
+                        <div class="formula">
+                            <p>Desigualdade triangular</p>
+                            <div class="formula-desc">a + b > c</div>
+                        </div>
+                        <div class="formula">
+                            <p>Relação ângulo-lado</p>
+                            <div class="formula-desc">Maior lado ↔ maior ângulo</div>
+                        </div>
+                        <div class="formula">
+                            <p>Alturas</p>
+                            <div class="formula-desc">Concorrem no ortocentro</div>
+                        </div>
+                        <div class="formula">
+                            <p>Medianas</p>
+                            <div class="formula-desc">Concorrem no baricentro</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section id="calculadora" class="calculator">
+            <h3>Calculadora de Triângulos</h3>
+            <form class="calc-form">
+                <div class="form-group">
+                    <label for="ladoA">Lado A</label>
+                    <input type="number" id="ladoA" placeholder="Comprimento">
+                </div>
+                <div class="form-group">
+                    <label for="ladoB">Lado B</label>
+                    <input type="number" id="ladoB" placeholder="Comprimento">
+                </div>
+                <div class="form-group">
+                    <label for="ladoC">Lado C</label>
+                    <input type="number" id="ladoC" placeholder="Comprimento">
+                </div>
+                <div class="form-group">
+                    <label for="base">Base</label>
+                    <input type="number" id="base" placeholder="Comprimento">
+                </div>
+                <div class="form-group">
+                    <label for="altura">Altura</label>
+                    <input type="number" id="altura" placeholder="Altura">
+                </div>
+                <div class="form-group">
+                    <label for="angulo">Ângulo (°)</label>
+                    <input type="number" id="angulo" placeholder="Ângulo em graus">
+                </div>
+                <button type="button" class="calc-btn" id="calcular">Calcular</button>
+                <div class="calc-result" id="resultado">
+                    <!-- Resultados serão inseridos aqui -->
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre</h3>
+                <p>Esta enciclopédia sobre triângulos foi desenvolvida como material didático digital para estudantes de matemática.</p>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Pesquisar...">
+                    <button type="button" id="searchBtn"><i class="fas fa-search"></i></button>
+                    <div class="search-results" id="searchResults">
+                        <!-- Resultados da busca serão inseridos aqui -->
+                    </div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>Envie suas dúvidas, sugestões ou feedback para melhorarmos nosso conteúdo.</p>
+                <form class="feedback-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Seu e-mail">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Sua mensagem"></textarea>
+                    </div>
+                    <button type="button" class="submit-btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-links">
+            <a href="#">Política de Privacidade</a>
+            <a href="#">Termos de Uso</a>
+            <a href="#">Mapa do Site</a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Enciclopédia de Triângulos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados de busca - mapeamento de termos para seções
+        const searchData = {
+            'equilátero': { section: 'classificacao', title: 'Triângulo Equilátero', description: '3 lados iguais' },
+            'isósceles': { section: 'classificacao', title: 'Triângulo Isósceles', description: '2 lados iguais' },
+            'escaleno': { section: 'classificacao', title: 'Triângulo Escaleno', description: '3 lados diferentes' },
+            'acutângulo': { section: 'classificacao', title: 'Triângulo Acutângulo', description: 'Ângulos < 90°' },
+            'retângulo': { section: 'classificacao', title: 'Triângulo Retângulo', description: '1 ângulo = 90°' },
+            'obtusângulo': { section: 'classificacao', title: 'Triângulo Obtusângulo', description: '1 ângulo > 90°' },
+            'classificação': { section: 'classificacao', title: 'Classificação', description: 'Tipos de triângulos' },
+            'fórmulas': { section: 'formulas', title: 'Fórmulas', description: 'Fórmulas principais' },
+            'perímetro': { section: 'formulas', title: 'Perímetro', description: 'P = a + b + c' },
+            'área': { section: 'formulas', title: 'Área', description: 'A = (b × h) / 2' },
+            'pitágoras': { section: 'formulas', title: 'Teorema de Pitágoras', description: 'a² + b² = c²' },
+            'propriedades': { section: 'propriedades', title: 'Propriedades', description: 'Propriedades dos triângulos' },
+            'desigualdade': { section: 'propriedades', title: 'Desigualdade Triangular', description: 'a + b > c' },
+            'calculadora': { section: 'calculadora', title: 'Calculadora', description: 'Calcule propriedades' },
+            'ângulos': { section: 'formulas', title: 'Soma dos Ângulos', description: 'A + B + C = 180°' },
+            'lados': { section: 'classificacao', title: 'Classificação por Lados', description: 'Equilátero, Isósceles, Escaleno' }
+        };
+
+        // Menu mobile
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('show');
+        });
+
+        // Calculadora de triângulos
+        document.getElementById('calcular').addEventListener('click', function() {
+            const ladoA = parseFloat(document.getElementById('ladoA').value) || 0;
+            const ladoB = parseFloat(document.getElementById('ladoB').value) || 0;
+            const ladoC = parseFloat(document.getElementById('ladoC').value) || 0;
+            const base = parseFloat(document.getElementById('base').value) || 0;
+            const altura = parseFloat(document.getElementById('altura').value) || 0;
+            
+            const resultado = document.getElementById('resultado');
+            
+            // Cálculos
+            const perimetro = ladoA + ladoB + ladoC;
+            const area = (base * altura) / 2;
+            
+            // Determinar tipo por lados
+            let tipoLados = '';
+            if (ladoA > 0 && ladoB > 0 && ladoC > 0) {
+                if (ladoA === ladoB && ladoB === ladoC) {
+                    tipoLados = 'Equilátero';
+                } else if (ladoA === ladoB || ladoA === ladoC || ladoB === ladoC) {
+                    tipoLados = 'Isósceles';
+                } else {
+                    tipoLados = 'Escaleno';
+                }
+            }
+            
+            // Exibir resultados
+            let html = '<h4>Resultados:</h4>';
+            if (perimetro > 0) {
+                html += `<p>Perímetro: <strong>${perimetro.toFixed(2)}</strong></p>`;
+            }
+            if (area > 0) {
+                html += `<p>Área: <strong>${area.toFixed(2)}</strong></p>`;
+            }
+            if (tipoLados) {
+                html += `<p>Tipo: <strong>${tipoLados}</strong></p>`;
+            }
+            
+            if (perimetro === 0 && area === 0 && !tipoLados) {
+                html = '<p>Preencha pelo menos alguns campos para calcular.</p>';
+            }
+            
+            resultado.innerHTML = html;
+            resultado.classList.add('show');
+        });
+
+        // Navegação suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Atualizar menu ativo
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Feedback form
+        document.querySelector('.submit-btn').addEventListener('click', function() {
+            alert('Obrigado pelo seu feedback! Em breve entraremos em contato.');
+            document.querySelector('.feedback-form').reset();
+        });
+
+        // Sistema de busca
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const searchResults = document.getElementById('searchResults');
+
+        // Função para realizar a busca
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            
+            // Limpar resultados anteriores
+            searchResults.innerHTML = '';
+            
+            if (query === '') {
+                searchResults.classList.remove('show');
+                return;
+            }
+            
+            // Buscar correspondências
+            const matches = [];
+            
+            for (const [term, data] of Object.entries(searchData)) {
+                if (term.includes(query)) {
+                    matches.push({ term, ...data });
+                }
+            }
+            
+            // Exibir resultados
+            if (matches.length > 0) {
+                matches.forEach(match => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <div class="search-result-title">${match.title}</div>
+                        <div class="search-result-desc">${match.description}</div>
+                    `;
+                    
+                    resultItem.addEventListener('click', function() {
+                        navigateToSection(match.section, match.title);
+                    });
+                    
+                    searchResults.appendChild(resultItem);
+                });
+                
+                searchResults.classList.add('show');
+            } else {
+                const noResults = document.createElement('div');
+                noResults.className = 'no-results';
+                noResults.textContent = 'Nenhum resultado encontrado para: ' + query;
+                searchResults.appendChild(noResults);
+                searchResults.classList.add('show');
+            }
+        }
+
+        // Função para navegar para uma seção
+        function navigateToSection(sectionId, title) {
+            const targetElement = document.getElementById(sectionId);
+            
+            if (targetElement) {
+                // Fechar resultados da busca
+                searchResults.classList.remove('show');
+                searchInput.value = '';
+                
+                // Navegar para a seção
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Destacar a seção
+                targetElement.style.transition = 'box-shadow 0.5s ease';
+                targetElement.style.boxShadow = '0 0 0 3px rgba(67, 97, 238, 0.3)';
+                
+                // Remover o destaque após um tempo
+                setTimeout(() => {
+                    targetElement.style.boxShadow = '';
+                }, 2000);
+                
+                // Atualizar menu ativo
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        }
+
+        // Event listeners para busca
+        searchBtn.addEventListener('click', performSearch);
+        
+        searchInput.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            } else {
+                // Busca em tempo real
+                performSearch();
+            }
+        });
+
+        // Fechar resultados ao clicar fora
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-container')) {
+                searchResults.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
